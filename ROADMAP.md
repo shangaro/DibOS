@@ -58,9 +58,12 @@ hardware vs software interrupts, interrupt latency, the *reason* x86 has four mo
 **Watch out for:** the PIC's spurious IRQ7/IRQ15; forgetting EOI (interrupts stop
 after one); triple faults, which silently reboot QEMU — use `-d int,cpu_reset`.
 
-**Exit criterion:** deliberately dereference `0xDEADBEEF`; the page-fault handler
-prints faulting address, error code and a backtrace instead of rebooting. Typing on
-the keyboard echoes to serial.
+**Exit criterion:** deliberately divide by zero; the `#DE` handler prints the
+exception name, faulting EIP, register dump and a backtrace instead of triple-faulting.
+Typing on the keyboard echoes to serial.
+
+Note it is a divide error and not a page fault: paging is still off at this stage, so
+an unmapped address does not exist yet. Page-fault testing belongs to Phase 3.
 
 ---
 
@@ -78,8 +81,9 @@ must `invlpg`, internal vs external fragmentation, buddy vs slab vs bump allocat
 the higher-half convention and why every real kernel uses it.
 
 **Exit criterion:** allocate and free 100 000 randomly-sized blocks in a loop without
-corruption or leak; `kernel_end` and heap bounds reported correctly; unmapped access
-still faults cleanly.
+corruption or leak; `kernel_end` and heap bounds reported correctly; a write to an
+unmapped address now produces a real page fault naming the address via CR2 — the test
+that could not exist in Phase 2 because paging was off.
 
 ---
 

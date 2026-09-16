@@ -18,14 +18,13 @@ void console_write(const char *s)
     }
 }
 
-static void console_putc(char c)
+void console_putc(char c)
 {
     vga_putc(c);
     if (serial_ok) {
         serial_putc(c);
     }
 }
-
 void console_write_hex(u32 value)
 {
     static const char digits[] = "0123456789ABCDEF";

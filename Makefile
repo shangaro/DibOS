@@ -36,6 +36,10 @@ AS := nasm
 
 # ---------------------------------------------------------------------------
 # Flags
+#
+# -fno-omit-frame-pointer is NOT optional here despite -O2: panic()'s backtrace
+# walks the saved EBP chain, and -O2 would otherwise free EBP as a general
+# register, silently reducing every stack trace to zero frames.
 # ---------------------------------------------------------------------------
 BUILD    := build
 ISO_DIR  := $(BUILD)/isodir
@@ -45,6 +49,7 @@ ISO      := $(BUILD)/dibos.iso
 CFLAGS := $(ARCHFLAGS) -std=gnu11 -ffreestanding -nostdlib -fno-builtin \
           -fno-stack-protector -fno-pic -fno-pie -mno-red-zone \
           -mno-mmx -mno-sse -mno-sse2 \
+          -fno-omit-frame-pointer \
           -Wall -Wextra -Werror -Wno-unused-parameter \
           -Iinclude -O2 -g
 
@@ -60,7 +65,7 @@ OBJS   := $(patsubst %.c,$(BUILD)/%.o,$(C_SRCS)) $(patsubst %.asm,$(BUILD)/%.o,$
 QEMU        := qemu-system-i386
 QEMU_COMMON := -cdrom $(ISO) -m 128M -no-reboot -no-shutdown -display none
 
-.PHONY: all run debug gdb test iso toolchain clean info
+.PHONY: all run debug gdb test test-phase2 iso toolchain clean info
 
 all: iso
 
@@ -117,6 +122,11 @@ gdb:
 
 test: $(ISO)
 	@bash scripts/test-boot.sh
+
+# Phase 2 exit criterion. Expected to FAIL until the interrupt work is done;
+# deliberately not wired into CI for that reason.
+test-phase2: $(ISO)
+	@bash scripts/test-phase2.sh
 
 # ---------------------------------------------------------------------------
 # Cross-compiler
