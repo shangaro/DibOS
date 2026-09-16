@@ -1,0 +1,24 @@
+# Build output
+build/
+*.o
+*.d
+*.elf
+*.iso
+*.bin
+*.img
+*.log
+
+# Toolchain sources (built into the image, never committed)
+/toolchain/
+/opt/
+
+# Editor
+.vscode/
+*.swp
+.DS_Store
+
+# Obsidian workspace state is per-machine; the notes themselves ARE committed.
+wiki/.obsidian/workspace.json
+wiki/.obsidian/workspace-mobile.json
+wiki/.obsidian/cache/
+wiki/.trash/

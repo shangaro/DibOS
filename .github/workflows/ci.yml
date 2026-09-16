@@ -1,0 +1,41 @@
+name: DibOS CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-boot:
+    name: Build kernel and assert it boots
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential gcc-multilib nasm qemu-system-x86 \
+            xorriso mtools grub-common grub2-common grub-pc-bin
+
+      - name: Show toolchain selection
+        run: make info
+
+      - name: Build kernel + ISO
+        run: make iso
+
+      - name: Boot DibOS in QEMU and assert success marker
+        run: make test
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dibos-image
+          path: |
+            build/dibos.elf
+            build/dibos.iso
+          if-no-files-found: warn
