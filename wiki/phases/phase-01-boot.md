@@ -44,9 +44,14 @@ is in [[learning-state]]. The four concept notes above assume more background.
 _Provenance: this list was written by the agent, not found by the learner (see
 [[learning-state]], 2026-12-07)._
 
-- **Linker garbage-collected the Multiboot2 header.** GRUB then rejected the image
-  with a useless error. Fix: `KEEP(*(.multiboot_header))` in the link script.
-  Diagnose with `grub-file --is-x86-multiboot2 build/dibos.elf`.
+- **The linker may garbage-collect the Multiboot2 header — but not in the current build.**
+  Experiment E1 (2026-12-07, Codespace, host `gcc -m32`): removing `KEEP()` still builds,
+  passes `grub-file`, and prints `DIBOS_BOOT_OK`, because the Makefile does not pass
+  `--gc-sections`, so the linker keeps unreferenced sections. Adding
+  `-Wl,--gc-sections` with `KEEP()` removed makes the `grub-file` header check fail,
+  which is the symptom this note originally described. `KEEP()` guards against a flag
+  that is not turned on yet. The original claim that this was hit in DibOS was never
+  reproduced. Diagnose with `grub-file --is-x86-multiboot2 build/dibos.elf`.
 - **No display in Codespaces.** VGA output is invisible there — serial is the real
   console. Every print goes to both, always.
 - **Host `gcc` is not a cross-compiler.** It can emit SSE and assume a libc. `-m32

@@ -56,8 +56,8 @@ learner reported not having learned from it (review, 2026-12-07). Study material
 | Boot chain (firmware → GRUB → kernel) | shown | – | Draw it from memory; check answers in the note |
 | Bits, bytes, hex, addresses | shown | – | Convert `0xB8000` and `0x100000` by hand |
 | CPU registers, stack, `ESP`/`EBP` | shown | – | Experiment E2 |
-| Multiboot2 header, magic, checksum | shown | – | Experiments E1, E3 |
-| Linker script, sections, `kernel_end` | shown | – | Experiment E1 |
+| Multiboot2 header, magic, checksum | tried | E1 (2026-12-07): predicted compile error, wrong; saw the header check pass without `KEEP` and fail with `--gc-sections`. Run by agent | Experiment E3 |
+| Linker script, sections, `kernel_end` | tried | E1 (2026-12-07), as above: learned that the linker only drops unused sections when asked (`--gc-sections`). Not yet explained back | Explain in your own words why `KEEP` exists and why it mattered less than the notes claimed |
 | Freestanding vs hosted C | shown | – | Answer check question 1 |
 | Memory-mapped vs port I/O | shown | – | Answer check question 3 |
 | Serial port: baud, DLAB, loopback | shown | – | Experiment E4 |
@@ -71,7 +71,7 @@ Defined in [[phase-01-explained-from-zero]] section 5. Record results here after
 
 | Experiment | Prediction | What actually happened | Date |
 |---|---|---|---|
-| E1 remove `KEEP` | Compile error (predicted 2026-12-07, before running) | Not run: no build environment. Local Podman image cannot be built because the proxy returns 403 for the Ubuntu package servers; run in a Codespace instead | |
+| E1 remove `KEEP` | Compile error (predicted 2026-12-07, before running) | **Prediction was wrong.** Ran in Codespace (2026-12-07, run by agent, learner watched the output): no compile error and no failure at all. Build, `grub-file` check and `DIBOS_BOOT_OK` all passed, because the Makefile has no `--gc-sections`. Follow-up E1b: with `-Wl,--gc-sections` added and `KEEP` still removed, the `grub-file` header check failed and the build stopped. | 2026-12-07 |
 | E2 remove `mov esp` | | | |
 | E3 break checksum | | | |
 | E4 serial divisor | | | |

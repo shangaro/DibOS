@@ -134,7 +134,7 @@ what really happened. Undo with `git restore <file>`.
 
 | # | Change | Predict: where does it fail, and what do you see? | What actually happened |
 |---|---|---|---|
-| E1 | Delete the `KEEP(` ... `)` wrapper in `boot/linker.ld` (keep the inner pattern) | | |
+| E1 | Delete the `KEEP(` ... `)` wrapper in `boot/linker.ld` (keep the inner pattern) | Learner predicted: compile error | Result 2026-12-07: nothing failed (no `--gc-sections` in the Makefile). Adding that flag too made the `grub-file` check fail. See [[learning-state]] |
 | E2 | Delete the `mov esp, stack_top` line in `boot/multiboot2.asm` | | |
 | E3 | Add 1 to the checksum expression in `boot/multiboot2.asm` | | |
 | E4 | In `kernel/serial.c` line 20 (the one commented `divisor 3`), change `0x03` to `0x01`. Leave line 22's `0x03` alone | | |

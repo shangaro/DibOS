@@ -23,6 +23,16 @@ tags: [dibos, session, review]
 
 ## Found, not fixed
 
+- Experiment E1 run in Codespace `dibos-e1` (new, created this session under `shangaro`,
+  24 h retention, stopped afterwards). The pre-existing Codespace was gone (idle deletion).
+  Result: removing `KEEP()` changed nothing; with `-Wl,--gc-sections` the header check
+  failed. The Phase 1 "traps hit" claim was corrected; see [[phase-01-boot]].
+- `.devcontainer/devcontainer.json` now has the `sshd` feature so `gh codespace ssh` works.
+  Without it the container has no SSH server and agents cannot run commands there.
+- Local Windows builds: Podman client has no connection configured and the corporate proxy
+  blocks Ubuntu package mirrors, so the local container build does not work. Use a Codespace.
+- `wiki/decisions/adr-0001-in-repo-vault.md` line 37 names an employer product, against the
+  repo's no-employer-material rule. Pre-existing; not changed.
 - `openspec/changes/dibos-roadmap-specs/` still holds the only record of D3 (APIC split),
   D6–D9 (dependency order, `syscall`, filesystem order, hardening order). Write ADRs for
   them when those phases start.
@@ -31,7 +41,7 @@ tags: [dibos, session, review]
 - The Phase 1 "Traps hit" list was written by the agent, not found by the learner.
 - `scripts/Containerfile.dev` and `scripts/dibos.ps1` are untracked and undocumented in
   the wiki.
-- Nothing from this session or `openspec/` is committed or pushed.
+- Committed and pushed to branch `vault/learning-state` (not merged to `main`).
 
 ## Promoted to concepts
 
@@ -39,6 +49,6 @@ tags: [dibos, session, review]
 
 ## Next session starts with
 
-- Learner runs experiments E1–E5 and fills in predictions before looking at results.
+- Learner runs experiments E2–E5 (E1 is done) and writes the prediction before looking at results.
 - Then check the learner can answer the six questions in [[phase-01-explained-from-zero]].
 - Only after that, begin Phase 2 task 1, with the learner writing the GDT code.

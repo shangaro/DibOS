@@ -40,6 +40,12 @@ collection and leave you with an image GRUB silently rejects.
 
 It must also be placed *before* `.text` so it lands inside the 32 KiB window.
 
+**Verified 2026-12-07 (experiment E1):** the discarding only happens when the linker is
+asked to garbage-collect (`--gc-sections`). DibOS's Makefile does not pass that flag, so
+removing `KEEP` changes nothing today; adding the flag *and* removing `KEEP` makes the
+`grub-file` check fail. `KEEP` is insurance for when someone enables section GC later,
+for example with `-ffunction-sections`, which is common in size-optimised kernels.
+
 ## How to diagnose it in one command
 
 ```bash

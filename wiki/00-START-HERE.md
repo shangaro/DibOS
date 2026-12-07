@@ -32,8 +32,8 @@ At the end of a work session, follow [[wrap-up-protocol]].
   [[adr-0003-32bit-interrupts-before-long-mode]] and
   [[adr-0004-serial-markers-and-debug-exit-tests]]; the rest is still only in `design.md`.
 - **Last session:** [[2026-12-07-phase-0-1-review]]
-- **Learner's current step:** run experiments E1–E5 in [[phase-01-explained-from-zero]]
-  before any Phase 2 coding
+- **Learner's current step:** run experiments E2–E5 in [[phase-01-explained-from-zero]]
+  (E1 done 2026-12-07) before any Phase 2 coding
 
 ## Map
 
