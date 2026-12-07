@@ -85,6 +85,7 @@ an entry by writing a glossary or concept note, then notes it here.
 | Date | What was unclear | Resolved by |
 |---|---|---|
 | 2026-12-07 | Phase 0–1 "taught nothing": the work was delivered finished, with no prediction or experiment by the learner | [[glossary]], [[phase-01-explained-from-zero]], experiments E1–E5 |
+| 2026-12-07 | Explaining `KEEP`: learner got the idea that the header is for the bootloader, not the kernel (so nothing in the kernel refers to it). Two slips: thought that with garbage collection *off* the linker keeps only what is marked `KEEP` (it keeps *everything*); and called the magic number "a memory address" (it is an ID value GRUB searches for, not a location) | Corrected in conversation; learner to restate: with `--gc-sections` on and `KEEP` removed, what happens and why |
 
 ## Phase 2 onward
 
