@@ -12,23 +12,36 @@ small: it is a switchboard, not a document.
 
 ## If you are an AI agent
 
-Read [[boot-protocol]] first. Then read only the phase note you are working on.
+Read [[boot-protocol]] first. Then read [[learning-state]] (who the learner is and what
+they have actually understood), then only the phase note you are working on.
 Do not load the whole vault.
+
+The learner has **no prior computer-science background**: define every term, link
+[[glossary]], and never assume a concept is known without evidence in [[learning-state]].
 
 At the end of a work session, follow [[wrap-up-protocol]].
 
 ## Current position
 
-- **Active phase:** Phase 2 — Descriptor tables, interrupts, long mode
-- **Last green build:** Phase 1, `DIBOS_BOOT_OK` on serial
-- **Full plan:** `../ROADMAP.md` (single source of truth — never duplicated here)
+- **Active phase:** Phase 2 — Descriptor tables, interrupts, long mode (not started;
+  tasks unchecked as of 2026-12-07)
+- **Last green build:** Phase 1, `DIBOS_BOOT_OK` on serial (last known; not re-run since 2026-09-16)
+- **Full plan:** `../ROADMAP.md` (single source of truth for *what* — never duplicated here)
+- **Cross-phase decisions and requirements:** `../openspec/changes/dibos-roadmap-specs/`
+  (`design.md` D1–D9, per-capability `specs/`, phase-ordered `tasks.md`). Summarised as
+  [[adr-0003-32bit-interrupts-before-long-mode]] and
+  [[adr-0004-serial-markers-and-debug-exit-tests]]; the rest is still only in `design.md`.
+- **Last session:** [[2026-12-07-phase-0-1-review]]
+- **Learner's current step:** run experiments E1–E5 in [[phase-01-explained-from-zero]]
+  before any Phase 2 coding
 
 ## Map
 
 | Folder | Holds | Rule |
 |---|---|---|
 | `phases/` | One note per roadmap phase: what was built, what broke, what it taught | Written *during* the phase |
-| `concepts/` | Abstracted CS lessons, portable beyond DibOS | One concept per note |
+| `learning-state.md` | What the learner has and has not understood, with evidence | Updated every session |
+| `concepts/` | CS lessons; [[glossary]] defines every term from zero | One concept per note |
 | `decisions/` | ADRs — why a design choice was made, and what it ruled out | Immutable once accepted |
 | `sessions/` | Dated work logs | Append-only, pruned into concepts |
 | `protocols/` | How agents and I operate this vault | Rarely changes |

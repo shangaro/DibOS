@@ -6,14 +6,30 @@ learning project, developed in GitHub Codespaces.
 ## Before doing anything
 
 Read `wiki/protocols/boot-protocol.md`, then `wiki/00-START-HERE.md` for the active
-phase. Load only the active phase note — do not read the whole vault.
+phase, then `wiki/learning-state.md`. Load only the active phase note — do not read the
+whole vault.
 
 `ROADMAP.md` is the single source of truth for what gets built and in what order.
+Cross-phase decisions (32→64-bit order, test harness, dependency order) are in
+`openspec/changes/dibos-roadmap-specs/design.md`; read it before touching the toolchain,
+test scripts or a phase boundary.
+
+## The learner
+
+The learner has **no prior computer-science experience**. Any term may be unknown.
+
+- Define each term in plain words, with an everyday comparison, the first time it
+  appears, and add it to `wiki/concepts/glossary.md`.
+- Never write that the learner understands something. Only `wiki/learning-state.md`
+  records that, and only on evidence of what the learner did.
+- Prefer having the learner predict, change one line, run and report, over delivering the
+  finished code. A passing build is not the goal; understanding is.
 
 ## Before finishing
 
-Follow `wiki/protocols/wrap-up-protocol.md`. In particular: update the active phase
-note, abstract any expensive lesson into `wiki/concepts/`, and **commit and push** —
+Follow `wiki/protocols/wrap-up-protocol.md`. In particular: write the session log,
+update the active phase note and `wiki/learning-state.md`, abstract any expensive lesson
+into `wiki/concepts/`, and **commit and push** —
 a Codespace is deleted after ~30 days idle, so unpushed work is lost work.
 
 ## Hard rules

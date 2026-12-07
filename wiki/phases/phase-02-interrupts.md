@@ -97,6 +97,11 @@ Landmines already known to be waiting:
 
 _Append per session._
 
+- 2026-12-07 — no Phase 2 code written. Phase 0–1 reviewed with the learner; vault repaired
+  and beginner material added. Tasks 1–7 should wait until the learner has done the Phase 1
+  experiments. Cross-phase plan lives in `openspec/changes/dibos-roadmap-specs/`; see
+  [[adr-0003-32bit-interrupts-before-long-mode]]. Session: [[2026-12-07-phase-0-1-review]].
+
 ## Previous
 
 [[phase-01-boot]]

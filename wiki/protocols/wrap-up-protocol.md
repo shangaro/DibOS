@@ -28,11 +28,17 @@ how a vault rots into a folder of stale files.
 5. **Write a session log** in `sessions/YYYY-MM-DD-<slug>.md` from
    `templates/session-log.md`. Keep it short — it is a breadcrumb, not a transcript.
 
-6. **Update [[00-START-HERE]]** if the active phase or last-green-build changed.
+6. **Update [[learning-state]].** For each concept touched: add it if missing, record
+   what the learner *did* (predicted, ran, explained, wrote) with the date, and move its
+   level only on that evidence. Log any confusion the learner voiced. Add every new term
+   used this session to [[glossary]].
 
-7. **Empty `_staging/`.** Promote drafts to their durable folder or delete them.
+7. **Update [[00-START-HERE]]** if the active phase, last-green-build, or the learner's
+   current step changed.
 
-8. **Commit and push.**
+8. **Empty `_staging/`.** Promote drafts to their durable folder or delete them.
+
+9. **Commit and push.**
    ```bash
    git add -A && git commit -m "phase-N: <what changed>" && git push
    ```

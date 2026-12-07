@@ -33,7 +33,16 @@ on the serial console. ✅ met.
 - [[mmio-vs-port-io]] — why VGA is a pointer write but the UART needs `outb`
 - [[freestanding-c]] — what you lose without a libc and what the compiler still gives you
 
+## Start here if you are the learner
+
+Phase 1 was built by an agent. For the from-zero explanation, experiments and check
+questions see [[phase-01-explained-from-zero]]; terms are in [[glossary]]; your progress
+is in [[learning-state]]. The four concept notes above assume more background.
+
 ## Traps hit
+
+_Provenance: this list was written by the agent, not found by the learner (see
+[[learning-state]], 2026-12-07)._
 
 - **Linker garbage-collected the Multiboot2 header.** GRUB then rejected the image
   with a useless error. Fix: `KEEP(*(.multiboot_header))` in the link script.
